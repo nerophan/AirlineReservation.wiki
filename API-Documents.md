@@ -8,8 +8,11 @@ Get all departure airports.
 /airports
 ```
 
-#### Method:  GET  
-  
+#### Method:  
+```
+GET  
+```
+   
 #### Query string:   
 ```
 none
@@ -94,7 +97,9 @@ none
 Return flights with specific conditions.  
   
 #### URL:   
+```
 /flights/search?**from**=_:departureAirport_&**to**=_:arrivalAirport_&**depart**=_:departureDate_&**return**=_:returnDate_&**passengers**=_:numberOfPassengers_  
+```
    
 #### Method:  GET  
   
