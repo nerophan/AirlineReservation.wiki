@@ -1,10 +1,9 @@
-## Flight
+## Airports
 
 #### Description: 
-Return flights with specific conditions.  
+Get all departure airports.
   
 #### URL:   
-/flights/search?**from**=_:departureAirport_&**to**=_:arrivalAirport_&**depart**=_:departureDate_&**return**=_:returnDate_&**passengers**=_:numberOfPassengers_  
 
 #### Method:  GET  
   
@@ -133,6 +132,101 @@ GET - flights/search?from=SGN&to=TBB&depart=2016-10-15&passengers=1
 GET - flights/search?from=SGN&to=TBB&depart=2016-10-15&return=2016-10-15&passengers=1
 ```
 
+#### Note:  
+Request without return query param will be responsed as one-way search, otherwise response as round-trip search.
+
+  
+
+## Flight
+
+#### Description: 
+Return flights with specific conditions.  
+  
+#### URL:   
+```
+/airports
+```
+
+#### Method:  GET  
+  
+#### Query string:   
+```
+none
+```
+    
+#### Response:
+```
+[
+  {
+    "country": "Việt Nam",
+    "airports": [
+      {
+        "code": "HAN",
+        "name": "Hà Nội"
+      },
+      {
+        "code": "SGN",
+        "name": "Tp Hồ Chí Minh"
+      },
+      {
+        "code": "HPH",
+        "name": "Hải Phòng"
+      },
+      {
+        "code": "CXR",
+        "name": "Nha Trang"
+      },
+      {
+        "code": "PQC",
+        "name": "Phú Quốc"
+      }
+    ]
+  },
+  {
+    "country": "United States",
+    "airports": [
+      {
+        "code": "ATL",
+        "name": "Atlanta"
+      },
+      {
+        "code": "ORD",
+        "name": "Chicago"
+      },
+      {
+        "code": "LAX",
+        "name": "Los Angeles"
+      },
+      {
+        "code": "JFK",
+        "name": "New York"
+      },
+      {
+        "code": "SFO",
+        "name": "San Francisco"
+      }
+    ]
+  },
+  {
+    "country": "UK",
+    "airports": [
+      {
+        "code": "LHR",
+        "name": "London"
+      },
+      {
+        "code": "MAN",
+        "name": "Manchester"
+      },
+      {
+        "code": "LPL",
+        "name": "Liverpool"
+      }
+    ]
+  }
+]
+```
+  
 #### Note:  
 Request without return query param will be responsed as one-way search, otherwise response as round-trip search.
 
