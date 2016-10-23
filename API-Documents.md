@@ -1,0 +1,138 @@
+## Flight
+
+#### Description: 
+Return flights with specific conditions.  
+  
+#### URL:   
+/flights/search?**from**=_:departureAirport_&**to**=_:arrivalAirport_&**depart**=_:departureDate_&**return**=_:returnDate_&**passengers**=_:numberOfPassengers_  
+
+#### Method:  GET  
+  
+#### Query string:   
+* **Required:**
+```
+  - departureAirport: String - Departure airport code. Ex: SGN, HAN...  
+  - arrivalAirport: String - Arrival airport code. Ex: SGN, HAN...  
+  - depart: String - Departure date with format YYYY/MM/DD. Ex: 2016-10-25
+  - passengers: Number - The number of passengers. Ex: 2, 5...
+```  
+* **Optional:**
+```
+  - return: String - Departure date with format YYYY/MM/DD. Ex: 2016-10-25
+```
+
+#### Response:
+* One-way
+```
+[
+  {
+    "_id": "580cbb05378c11266d53006d",
+    "code": "BL326",
+    "depart": "SGN",
+    "arrive": "TBB",
+    "class": "Y",
+    "priceLevel": "F",
+    "numberOfSeat": 2,
+    "price": 10000,
+    "__v": 0,
+    "datetime": 1476536691247
+  },
+  {
+    "_id": "580cbb05378c11266d53006e",
+    "code": "BL326",
+    "depart": "SGN",
+    "arrive": "TBB",
+    "class": "C",
+    "priceLevel": "G",
+    "numberOfSeat": 10,
+    "price": 500000,
+    "__v": 0,
+    "datetime": 1476536691247
+  },
+  {
+    "_id": "580cbb05378c11266d53006c",
+    "code": "BL326",
+    "depart": "SGN",
+    "arrive": "TBB",
+    "class": "Y",
+    "priceLevel": "E",
+    "numberOfSeat": 1,
+    "price": 100000,
+    "__v": 0,
+    "datetime": 1476536691247
+  }
+]
+```
+
+* Round-trip
+```
+{
+  "return": [
+    {
+      "_id": "580cbb05378c11266d53006f",
+      "code": "BL327",
+      "depart": "TBB",
+      "arrive": "SGN",
+      "class": "Y",
+      "priceLevel": "E",
+      "numberOfSeat": 97,
+      "price": 100000,
+      "__v": 0,
+      "datetime": 1476536691247
+    }
+  ],
+  "depart": [
+    {
+      "_id": "580cbb05378c11266d53006d",
+      "code": "BL326",
+      "depart": "SGN",
+      "arrive": "TBB",
+      "class": "Y",
+      "priceLevel": "F",
+      "numberOfSeat": 2,
+      "price": 10000,
+      "__v": 0,
+      "datetime": 1476536691247
+    },
+    {
+      "_id": "580cbb05378c11266d53006e",
+      "code": "BL326",
+      "depart": "SGN",
+      "arrive": "TBB",
+      "class": "C",
+      "priceLevel": "G",
+      "numberOfSeat": 10,
+      "price": 500000,
+      "__v": 0,
+      "datetime": 1476536691247
+    },
+    {
+      "_id": "580cbb05378c11266d53006c",
+      "code": "BL326",
+      "depart": "SGN",
+      "arrive": "TBB",
+      "class": "Y",
+      "priceLevel": "E",
+      "numberOfSeat": 1,
+      "price": 100000,
+      "__v": 0,
+      "datetime": 1476536691247
+    }
+  ]
+}
+```
+  
+#### Example:  
+
+* One-way: 
+```
+GET - flights/search?from=SGN&to=TBB&depart=2016-10-15&&passengers=1
+```
+* Round-trip: 
+```
+GET - flights/search?from=SGN&to=TBB&depart=2016-10-15&return=2016-10-15&passengers=1
+```
+
+#### Note:  
+Request without return query param will be responsed as one-way search, otherwise response as round-trip search.
+
