@@ -126,7 +126,7 @@ Return flights with specific conditions.
 
 * One-way: 
 ```
-GET - flights/search?from=SGN&to=TBB&depart=2016-10-15&&passengers=1
+GET - flights/search?from=SGN&to=TBB&depart=2016-10-15&passengers=1
 ```
 * Round-trip: 
 ```
