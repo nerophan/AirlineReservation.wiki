@@ -18,7 +18,7 @@ Return flights with specific conditions.
 ```  
 * **Optional:**
 ```
-  - return: String - Departure date with format YYYY/MM/DD. Ex: 2016-10-25
+  - return: String - Departure date with format YYYY-MM-DD. Ex: 2016-10-25
 ```
 
 #### Response:
