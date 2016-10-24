@@ -367,7 +367,7 @@ none
       "departAt":Number (Timestamp)
       "arriveAt": Number (Timestamp),
       "class": String,
-      "price": String,
+      "price": Number,
       "priceLevel": String,  
       }
       ...
@@ -413,7 +413,7 @@ none
       "departAt":Number (Timestamp)
       "arriveAt": Number (Timestamp),
       "class": String,
-      "price": String,
+      "price": Number,
       "priceLevel": String,  
       }
       ...
