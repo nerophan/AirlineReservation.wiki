@@ -419,3 +419,74 @@ none
     ]
 }
 ```
+
+## Passengers
+
+### 1. Get passengers by flight.
+  
+#### Description: 
+Get all passengers in specific flight.
+  
+#### URL:   
+```
+/passengers?flight=_flightId_
+```
+
+#### Method:  
+```
+GET  
+```
+   
+#### Query string: 
+**Required:** 
+```
+- flightId: the flight code
+```
+    
+#### Response:
+```
+[
+  {
+    bookingId: String,
+    title: String,
+    fisrtName: String,
+    lastName: String
+  },
+  ...
+]
+
+```
+  
+### 2. Get passengers by bookingId.
+  
+#### Description: 
+Get all passengers with specific bookingId (they were booked together).
+  
+#### URL:   
+```
+/passengers?booking=_bookingId_
+```
+
+#### Method:  
+```
+GET  
+```
+   
+#### Query string:   
+**Required:**
+```
+- booking: booking code
+```
+    
+#### Response:
+  
+```
+[
+  {
+    title: String,
+    fisrtName: String,
+    lastName: String
+  },
+  ...
+]
+```
