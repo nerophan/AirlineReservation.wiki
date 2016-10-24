@@ -373,7 +373,7 @@ none
       ...
     ],
     "passengers": [{
-        "gender": String,
+        "title": String,
         "firstName":String,
         "lastName": String
       }, ...
@@ -419,7 +419,7 @@ none
       ...
     ],
     "passengers": [{
-        "gender": String,
+        "title": String,
         "firstName":String,
         "lastName": String
       }, ...
