@@ -190,40 +190,42 @@ Return flights with specific conditions.
 ```
 [
   {
-    "_id": "580cbb05378c11266d53006d",
+    "_id": "580dd1ef0f240913d9c57f62",
     "code": "BL326",
-    "depart": "SGN",
-    "arrive": "TBB",
+    "depart": {
+      "code": "SGN",
+      "name": "Tp Hồ Chí Minh"
+    },
+    "arrive": {
+      "code": "TBB",
+      "name": "Tuy Hòa"
+    },
     "class": "Y",
     "priceLevel": "F",
     "numberOfSeat": 2,
     "price": 10000,
     "__v": 0,
-    "datetime": 1476536691247
+    "arriveAt": 1477400790247,
+    "departAt": 1477400691247
   },
   {
-    "_id": "580cbb05378c11266d53006e",
+    "_id": "580dd1ef0f240913d9c57f63",
     "code": "BL326",
-    "depart": "SGN",
-    "arrive": "TBB",
+    "depart": {
+      "code": "SGN",
+      "name": "Tp Hồ Chí Minh"
+    },
+    "arrive": {
+      "code": "TBB",
+      "name": "Tuy Hòa"
+    },
     "class": "C",
     "priceLevel": "G",
-    "numberOfSeat": 10,
+    "numberOfSeat": 8,
     "price": 500000,
     "__v": 0,
-    "datetime": 1476536691247
-  },
-  {
-    "_id": "580cbb05378c11266d53006c",
-    "code": "BL326",
-    "depart": "SGN",
-    "arrive": "TBB",
-    "class": "Y",
-    "priceLevel": "E",
-    "numberOfSeat": 1,
-    "price": 100000,
-    "__v": 0,
-    "datetime": 1476536691247
+    "arriveAt": 1477400790247,
+    "departAt": 1477400691247
   }
 ]
 ```
@@ -231,23 +233,9 @@ Return flights with specific conditions.
 * Round-trip
 ```
 {
-  "return": [
-    {
-      "_id": "580cbb05378c11266d53006f",
-      "code": "BL327",
-      "depart": "TBB",
-      "arrive": "SGN",
-      "class": "Y",
-      "priceLevel": "E",
-      "numberOfSeat": 97,
-      "price": 100000,
-      "__v": 0,
-      "datetime": 1476536691247
-    }
-  ],
   "depart": [
     {
-      "_id": "580cbb05378c11266d53006d",
+      "_id": "580dd1ef0f240913d9c57f62",
       "code": "BL326",
       "depart": "SGN",
       "arrive": "TBB",
@@ -256,31 +244,36 @@ Return flights with specific conditions.
       "numberOfSeat": 2,
       "price": 10000,
       "__v": 0,
-      "datetime": 1476536691247
+      "arriveAt": 1477400790247,
+      "departAt": 1477400691247
     },
     {
-      "_id": "580cbb05378c11266d53006e",
+      "_id": "580dd1ef0f240913d9c57f63",
       "code": "BL326",
       "depart": "SGN",
       "arrive": "TBB",
       "class": "C",
       "priceLevel": "G",
-      "numberOfSeat": 10,
+      "numberOfSeat": 8,
       "price": 500000,
       "__v": 0,
-      "datetime": 1476536691247
-    },
+      "arriveAt": 1477400790247,
+      "departAt": 1477400691247
+    }
+  ],
+  "return": [
     {
-      "_id": "580cbb05378c11266d53006c",
-      "code": "BL326",
-      "depart": "SGN",
-      "arrive": "TBB",
+      "_id": "580dd1ef0f240913d9c57f64",
+      "code": "BL327",
+      "depart": "TBB",
+      "arrive": "SGN",
       "class": "Y",
       "priceLevel": "E",
-      "numberOfSeat": 1,
+      "numberOfSeat": 95,
       "price": 100000,
       "__v": 0,
-      "datetime": 1476536691247
+      "arriveAt": 1477487205247,
+      "departAt": 1477487091247
     }
   ]
 }
