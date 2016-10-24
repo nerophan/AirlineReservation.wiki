@@ -1,5 +1,7 @@
 ## Airports
 
+### 1. Get departure airports.
+  
 #### Description: 
 Get all departure airports.
   
@@ -85,6 +87,72 @@ none
       {
         "code": "LPL",
         "name": "Liverpool"
+      }
+    ]
+  }
+]
+```
+  
+### 2. Get arrival airports from a departure airport.
+  
+#### Description: 
+Response all airports can arrive from a specific departure airport.
+  
+#### URL:   
+```
+/airports?depart=:departure_airport_code
+```
+
+#### Method:  
+```
+GET  
+```
+   
+#### Query string:   
+**Required:**
+```
+- depart: The code of departure airports. Ex: SGN, HAN...
+```
+    
+#### Response:
+```
+GET - /airports?depart=SGN
+```
+  
+```
+[
+  {
+    "country": "Việt Nam",
+    "airports": [
+      {
+        "name": "Tuy Hòa",
+        "code": "TBB"
+      },
+      {
+        "name": "Hà Nội",
+        "code": "HAN"
+      }
+    ]
+  },
+  {
+    "country": "UK",
+    "airports": [
+      {
+        "name": "London",
+        "code": "LHR"
+      },
+      {
+        "name": "Manchester",
+        "code": "MAN"
+      }
+    ]
+  },
+  {
+    "country": "United States",
+    "airports": [
+      {
+        "name": "San Francisco",
+        "code": "SFO"
       }
     ]
   }
