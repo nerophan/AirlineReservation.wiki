@@ -431,7 +431,7 @@ Get all passengers in specific flight.
 ```
 /passengers?flight=_flightId_
 ```
-
+_example: /passengers?flight=BL236_
 #### Method:  
 ```
 GET  
@@ -440,7 +440,7 @@ GET
 #### Query string: 
 **Required:** 
 ```
-- flightId: the flight code
+- flight: the flight code
 ```
     
 #### Response:
@@ -466,7 +466,7 @@ Get all passengers with specific bookingId (they were booked together).
 ```
 /passengers?booking=_bookingId_
 ```
-
+_example: /passengers?booking=ABC001_
 #### Method:  
 ```
 GET  
