@@ -300,3 +300,129 @@ GET - flights/search?from=SGN&to=TBB&depart=2016-10-15&return=2016-10-15&passeng
 #### Note:  
 Request without return query param will be responsed as one-way search, otherwise response as round-trip search.
 
+## Bookings
+
+### 1. Book.
+  
+#### Description: 
+Book 1 or some seats on 1-way or roundabout flight.
+  
+#### URL:   
+```
+/bookings
+```
+
+#### Method:  
+```
+POST
+```
+   
+#### Query string:   
+```
+none
+```
+#### Data params:
+```
+{
+  "flights":[
+    {
+      "code": String,
+      "departAt":Number (Timestamp),
+      "arriveAt":Number (Timestamp),
+      "priceLevel": String,
+      "class": String,
+    },
+    {
+      "code": String,
+      "departAt":Number (Timestamp),
+      "arriveAt":Number (Timestamp),
+      "priceLevel": String,
+      "class": String,
+    }
+  ],
+  "passengers":[
+    {
+      "title": String,
+      "firstName":String,
+      "lastName": String
+    },
+    {
+      "title": String,
+      "firstName":String,
+      "lastName": String
+    }...
+  ]
+}
+```
+    
+#### Response:
+```
+{
+    "id": String,
+    "status": Integer,
+    "flightdetails": [ {
+      "flightId": String,
+      "depart": String,
+      "arrive": String,
+      "departAt":Number (Timestamp)
+      "arriveAt": Number (Timestamp),
+      "class": String,
+      "price": String,
+      "priceLevel": String,  
+      }
+      ...
+    ],
+    "passengers": [{
+        "gender": String,
+        "firstName":String,
+        "lastName": String
+      }, ...
+    ]
+}
+```
+  
+### 2. Get booking information.
+  
+#### Description: 
+Get a booking information based on booking id.
+  
+#### URL:   
+```
+/bookings/:id
+```
+
+#### Method:  
+```
+GET  
+```
+   
+#### Query string:   
+```
+none
+```
+    
+#### Response:
+```
+{
+    "id": String,
+    "status": Integer,
+    "flightdetails": [{
+      "flightId": String,
+      "depart": String,
+      "arrive": String,
+      "departAt":Number (Timestamp)
+      "arriveAt": Number (Timestamp),
+      "class": String,
+      "price": String,
+      "priceLevel": String,  
+      }
+      ...
+    ],
+    "passengers": [{
+        "gender": String,
+        "firstName":String,
+        "lastName": String
+      }, ...
+    ]
+}
+```
