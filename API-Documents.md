@@ -161,6 +161,7 @@ GET - /airports?depart=SGN
   
 ## Flight
 
+### 1. Search flight.
 #### Description: 
 Return flights with specific conditions.  
   
@@ -293,6 +294,62 @@ GET - flights/search?from=SGN&to=TBB&depart=2016-10-15&return=2016-10-15&passeng
 #### Note:  
 Request without return query param will be responsed as one-way search, otherwise response as round-trip search.
 
+### 2. Add new flight  
+#### Description: 
+Add new flight with defined route.
+  
+#### URL:   
+```
+POST - /flights/
+```
+   
+#### Method:  POST 
+  
+#### Body request:   
+```
+{
+    "flight": {
+        "depart": "SGN", 
+        "arrive": "TBB", 
+        "departAt": 1477300000000, // must be larger than current at least 6 hours.
+        "arriveAt": 1477800000000
+    },
+    "tickets": [
+        {
+            "class": "C",
+            "numberOfSeat": 10,
+            "price": 4000000,
+            "priceLevel": "E"
+        },
+        {
+            "class": "Y",
+            "numberOfSeat": 20,
+            "price": 2000000,
+            "priceLevel": "F"
+        }
+    ]
+}
+
+```  
+
+#### Response:
+
+* Success response:
+```
+Status code: 201
+Data:
+
+```
+
+* Error response:
+```
+Status code: 422
+Response string: Error message.
+
+```
+
+#### Note:  
+Request without return query param will be responsed as one-way search, otherwise response as round-trip search.
 ## Bookings
 
 ### 1. Book.
